@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, Cloud, Cpu, Droplets, FlaskConical, LineChart, MapPin, Waves, Wind } from "lucide-react";
+import { Activity, ArrowRight, Cloud, Cpu, Droplets, FlaskConical, Gauge, LineChart, MapPin, Waves } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
 const CONTACT_EMAIL = "swati@hydramind.in";
@@ -21,9 +21,9 @@ const PARAMETERS = [
     body: "Shows dissolved-salt load so you know whether treated water is fit for reuse or gardening.",
   },
   {
-    icon: Wind,
-    name: "Dissolved oxygen",
-    body: "Tells you if aeration is doing its job, and where blower energy is being wasted.",
+    icon: Gauge,
+    name: "ORP",
+    body: "Oxidation-reduction potential shows whether treatment conditions are healthy, and catches septic or poorly aerated water early.",
   },
 ];
 
@@ -90,8 +90,8 @@ export default function Home() {
                 Know what leaves your sewage plant, <span className="text-teal-700">as it happens.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-                HydraMind monitors treated water around the clock and puts pH, turbidity, TDS and dissolved oxygen on a
-                live dashboard, so problems surface in minutes instead of at the next lab test.
+                HydraMind monitors treated water around the clock and puts pH, turbidity, TDS and ORP on a live
+                dashboard, so problems surface in minutes instead of at the next lab test.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -203,7 +203,7 @@ export default function Home() {
               <ul className="space-y-4 text-slate-200">
                 {[
                   [MapPin, "NITK campus STP, Surathkal, Karnataka"],
-                  [Activity, "pH · turbidity · TDS · dissolved oxygen"],
+                  [Activity, "pH · turbidity · TDS · ORP"],
                   [Cloud, "Readings streamed to AWS (Mumbai region)"],
                 ].map(([Icon, text]) => {
                   const I = Icon as typeof MapPin;
@@ -262,7 +262,7 @@ function ProductPreview() {
     ["pH", "7.24", ""],
     ["Turbidity", "4.8", "NTU"],
     ["TDS", "612", "mg/L"],
-    ["Dissolved O₂", "5.6", "mg/L"],
+    ["ORP", "182", "mV"],
   ];
   const line = "M0 38 C 20 30, 35 34, 55 26 S 90 30, 110 20 S 150 24, 170 14 S 200 18, 220 12";
   return (

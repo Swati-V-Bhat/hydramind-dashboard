@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.hydramind.in"),
   title: "HydraMind · Real-time water quality for sewage treatment plants",
   description:
-    "HydraMind continuously monitors pH, turbidity, TDS and dissolved oxygen at sewage treatment plants and shows them on a live dashboard.",
+    "HydraMind continuously monitors pH, turbidity, TDS and ORP at sewage treatment plants and shows them on a live dashboard.",
   openGraph: {
     title: "HydraMind",
     description: "Real-time water-quality monitoring for sewage treatment plants.",

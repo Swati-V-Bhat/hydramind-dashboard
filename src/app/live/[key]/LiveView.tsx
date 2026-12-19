@@ -6,19 +6,23 @@ import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "rec
 import { Lock } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
-type Reading = { ts: number; ph?: number; turbidity?: number; tds?: number; do?: number };
-type Field = "ph" | "turbidity" | "tds" | "do";
+type Field = "ph" | "turbidity" | "tds" | "orp" | "conductivity" | "do";
+type Reading = { ts: number } & Partial<Record<Field, number>>;
 
 const POLL_MS = 10_000;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 const OFFLINE_AFTER_MS = 5 * 60 * 1000;
 
-const METRICS: { field: Field; label: string; unit: string; digits: number }[] = [
+const ALL_METRICS: { field: Field; label: string; unit: string; digits: number }[] = [
   { field: "ph", label: "pH", unit: "", digits: 2 },
   { field: "turbidity", label: "Turbidity", unit: "NTU", digits: 1 },
   { field: "tds", label: "TDS", unit: "mg/L", digits: 0 },
+  { field: "orp", label: "ORP", unit: "mV", digits: 1 },
+  { field: "conductivity", label: "Conductivity", unit: "µS/cm", digits: 1 },
   { field: "do", label: "Dissolved oxygen", unit: "mg/L", digits: 2 },
 ];
+// Shown when the device hasn't sent anything yet (what the NITK box sends).
+const DEFAULT_FIELDS: Field[] = ["ph", "turbidity", "tds", "orp"];
 
 const ist = (ts: number, withDate = false) =>
   new Date(ts).toLocaleString("en-IN", {
@@ -85,6 +89,11 @@ export default function LiveView({ linkKey, device }: { linkKey: string; device:
 
   const online = latest !== null && now - latest.ts < OFFLINE_AFTER_MS;
   const chartRows = thin(rows);
+  // Show every parameter the device has actually sent (latest reading or last 24 h).
+  const seen = new Set<Field>(
+    ALL_METRICS.map((m) => m.field).filter((f) => latest?.[f] !== undefined || rows.some((r) => r[f] !== undefined)),
+  );
+  const METRICS = ALL_METRICS.filter((m) => (seen.size ? seen.has(m.field) : DEFAULT_FIELDS.includes(m.field)));
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -150,7 +159,7 @@ export default function LiveView({ linkKey, device }: { linkKey: string; device:
                   <div className="mt-2 h-40">
                     {!chartRows.some((r) => r[m.field] !== undefined) ? (
                       <div className="flex h-full items-center justify-center text-sm text-slate-400">
-                        No {m.label.toLowerCase() === "ph" ? "pH" : m.label.toLowerCase()} readings in this period
+                        No {m.label} readings in this period
                       </div>
                     ) : (
                     <ResponsiveContainer width="100%" height="100%">
@@ -179,11 +188,11 @@ export default function LiveView({ linkKey, device }: { linkKey: string; device:
                           contentStyle={{ borderRadius: 12, borderColor: "#e2e8f0", fontSize: 12 }}
                         />
                         <Line
-                          type="monotone"
+                          type="linear"
                           dataKey={m.field}
                           stroke="#0d9488"
                           strokeWidth={2}
-                          dot={false}
+                          dot={chartRows.length <= 60 ? { r: 2.5, fill: "#0d9488", strokeWidth: 0 } : false}
                           connectNulls
                           isAnimationActive={false}
                         />

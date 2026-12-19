@@ -9,6 +9,8 @@ export type Reading = {
   ph?: number;
   turbidity?: number;
   tds?: number;
+  orp?: number;
+  conductivity?: number;
   do?: number;
 };
 
@@ -64,7 +66,7 @@ function db() {
 }
 
 const FIELDS = {
-  ProjectionExpression: "ts, ph, turbidity, tds, #do",
+  ProjectionExpression: "ts, ph, turbidity, tds, orp, conductivity, #do",
   ExpressionAttributeNames: { "#do": "do" },
 };
 
@@ -75,6 +77,8 @@ function clean(item: Record<string, unknown>): Reading {
     ph: num(item.ph),
     turbidity: num(item.turbidity),
     tds: num(item.tds),
+    orp: num(item.orp),
+    conductivity: num(item.conductivity),
     do: num(item.do),
   };
 }
