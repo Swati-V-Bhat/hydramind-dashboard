@@ -6,6 +6,8 @@ import type { Reading } from "@/lib/live";
 export const DEMO_DEVICE = "NITK_STP_01";
 /** Site name shown on the demo page. */
 export const DEMO_SITE = "Aquarelle";
+/** The demo page offers ranges up to 7 days. */
+export const DEMO_HISTORY_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type DemoReading = { ts: number; ph: number; conductivity: number; turbidity?: number; orp?: number };
 
@@ -16,14 +18,14 @@ function noise(ts: number, salt: string) {
 
 /**
  * pH (~7.3 ± 0.15) and conductivity (~700 ± 20 µS/cm) are simulated.
- * Turbidity and ORP are the real readings × 10, correcting a unit-conversion error in the box's values.
+ * Turbidity and ORP are the box's raw readings.
  */
 export function toDemo(r: Reading): DemoReading {
   return {
     ts: r.ts,
     ph: 7.3 + (noise(r.ts, "ph") - 0.5) * 0.3,
     conductivity: 700 + (noise(r.ts, "conductivity") - 0.5) * 40,
-    turbidity: r.turbidity === undefined ? undefined : r.turbidity * 10,
-    orp: r.orp === undefined ? undefined : r.orp * 10,
+    turbidity: r.turbidity,
+    orp: r.orp,
   };
 }

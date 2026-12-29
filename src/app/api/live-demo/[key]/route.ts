@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { HISTORY_WINDOW_MS, latestReading, readingsSince } from "@/lib/live";
+import { latestReading, readingsSince } from "@/lib/live";
 import { cookies } from "next/headers";
 import { DEMO_COOKIE, demoSessionValid, isDemoKey } from "@/lib/demoAuth";
-import { DEMO_DEVICE, toDemo } from "@/lib/demo";
+import { DEMO_DEVICE, DEMO_HISTORY_MS, toDemo } from "@/lib/demo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ key: str
 
   const now = Date.now();
   const requested = Number(new URL(req.url).searchParams.get("since"));
-  const since = Number.isFinite(requested) ? Math.max(requested, now - HISTORY_WINDOW_MS) : now - HISTORY_WINDOW_MS;
+  const since = Number.isFinite(requested) ? Math.max(requested, now - DEMO_HISTORY_MS) : now - DEMO_HISTORY_MS;
 
   try {
     const rows = await readingsSince(DEMO_DEVICE, since);
