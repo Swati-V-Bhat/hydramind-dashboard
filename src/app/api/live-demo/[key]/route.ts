@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { HISTORY_WINDOW_MS, latestReading, readingsSince } from "@/lib/live";
-import { demoAuthorized, isDemoKey } from "@/lib/demoAuth";
+import { cookies } from "next/headers";
+import { DEMO_COOKIE, demoSessionValid, isDemoKey } from "@/lib/demoAuth";
 import { DEMO_DEVICE, toDemo } from "@/lib/demo";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ const HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollo
 // Reached only via the proxy rewrite of /live/<demo-key>/readings; checks again here.
 export async function GET(req: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
-  if (!isDemoKey(key) || !demoAuthorized(req.headers.get("authorization"))) {
+  if (!isDemoKey(key) || !demoSessionValid((await cookies()).get(DEMO_COOKIE)?.value)) {
     return NextResponse.json({ error: "Not found" }, { status: 404, headers: HEADERS });
   }
 

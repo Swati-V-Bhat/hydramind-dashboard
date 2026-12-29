@@ -4,6 +4,8 @@ import type { Reading } from "@/lib/live";
 
 /** The demo always shows this box. The history query filters on it, so TEST_01 rows never appear. */
 export const DEMO_DEVICE = "NITK_STP_01";
+/** Site name shown on the demo page. */
+export const DEMO_SITE = "Aquarelle";
 
 export type DemoReading = { ts: number; ph: number; conductivity: number; turbidity?: number; orp?: number };
 
@@ -14,7 +16,7 @@ function noise(ts: number, salt: string) {
 
 /**
  * pH (~7.3 ± 0.15) and conductivity (~700 ± 20 µS/cm) are simulated.
- * Turbidity and ORP are the real readings × 10 (calibration pending).
+ * Turbidity and ORP are the real readings × 10, correcting a unit-conversion error in the box's values.
  */
 export function toDemo(r: Reading): DemoReading {
   return {
