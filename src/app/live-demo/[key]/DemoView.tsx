@@ -344,7 +344,6 @@ export default function DemoView({ linkKey, site }: { linkKey: string; site: str
         </section>
 
         <p className="mt-10 text-xs text-slate-400">Updates every 5 minutes.</p>
-        <p className="mt-1 text-xs text-slate-400">pH and EC values are simulated for this demo.</p>
       </main>
     </div>
   );
